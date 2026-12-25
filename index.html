@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8ee">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>똥 트래커</title>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="poop" viewBox="0 0 120 108">
+    <path d="M62 4c12 7 13 17 8 24 15 1 23 13 17 25 15 2 23 15 17 28 9 5 9 23-8 23H24C7 104 7 86 16 81c-6-13 2-26 17-28-5-12 2-22 15-25 9-3 15-11 14-24z" fill="#B97A56"/>
+    <path d="M36 53c14 7 34 7 48 0M20 81c22 8 58 8 80 0" fill="none" stroke="#9C6243" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="46" cy="68" r="5" fill="#3B241B"/><circle cx="74" cy="68" r="5" fill="#3B241B"/>
+    <circle cx="35" cy="76" r="5" fill="#F2A08C"/><circle cx="85" cy="76" r="5" fill="#F2A08C"/>
+    <path d="M54 73q6 7 12 0" fill="none" stroke="#3B241B" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<main>
+  <p id="error" role="alert" hidden></p>
+
+  <section id="home">
+    <div class="hero">
+      <svg aria-hidden="true"><use href="#poop"/></svg>
+      <p id="caption" class="label"></p>
+      <h1 id="elapsed"></h1>
+      <p id="lastAt" class="label"></p>
+      <p id="usual" class="label"></p>
+    </div>
+    <button id="now" class="btn" type="button">지금 기록</button>
+    <div class="two"><button id="past" class="link" type="button">지난 기록 넣기</button><button id="med" class="link" type="button">변비약 기록</button></div>
+    <div class="card">
+      <div class="month"><button id="prev" type="button" aria-label="이전 달">‹</button><strong id="month" aria-live="polite"></strong><button id="next" type="button" aria-label="다음 달">›</button></div>
+      <div id="cal" class="cal"></div>
+    </div>
+    <div id="day" class="card"></div>
+  </section>
+
+  <section id="stats" hidden>
+    <h2>나의 간격</h2>
+    <p class="label">평균과 최근 간격은 최근 3개월 기준이에요</p>
+    <div id="numbers" class="grid"></div>
+    <div class="card"><h3>최근 간격</h3><div id="bars"></div></div>
+    <div class="card" id="medCard"><h3>변비약 먹고 나서</h3><div id="meds"></div></div>
+    <div class="card">
+      <h3>백업</h3>
+      <p class="label">기록은 이 폰에만 있어요. 폰을 바꾸거나 인터넷 사용 기록을 지우기 전에 꼭 저장해 두세요.</p>
+      <p id="backupAt" class="label"></p>
+      <div class="two"><button id="export" class="link" type="button">백업 파일 저장</button><button id="import" class="link" type="button">백업 불러오기</button></div>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+</main>
+
+<nav><button id="tabHome" type="button">홈</button><button id="tabStats" type="button">통계</button></nav>
+
+<div id="toast" role="status" hidden><span id="toastText"></span><span id="toastButtons"></span></div>
+
+<dialog id="edit" aria-labelledby="editTitle">
+  <form id="form" novalidate>
+    <h2 id="editTitle"></h2>
+    <fieldset><legend>무엇을 기록할까요?</legend><div class="chips">
+      <label><input type="radio" name="kind" value="poop"><span>똥</span></label>
+      <label><input type="radio" name="kind" value="med"><span>변비약</span></label>
+    </div></fieldset>
+    <label class="field">날짜<input name="date" type="date" required></label>
+    <label class="field">시간<input name="time" type="time" required></label>
+    <div id="details">
+      <p class="label">아래는 안 골라도 저장돼요</p>
+      <fieldset><legend>모양</legend><div id="shapeChips" class="chips four"></div></fieldset>
+      <fieldset><legend>양</legend><div id="amountChips" class="chips four"></div></fieldset>
+      <fieldset><legend>색깔</legend><div id="colorChips" class="chips four"></div></fieldset>
+      <fieldset><legend>상태 (여러 개 골라도 돼요)</legend><div id="feelChips" class="chips pair"></div></fieldset>
+      <p id="caution" class="caution" role="status"></p>
+    </div>
+    <p id="formError" role="alert"></p>
+    <button class="btn" type="submit">저장</button>
+    <div class="two"><button id="cancel" class="link" type="button">취소</button><button id="remove" class="link" type="button">이 기록 지우기</button></div>
+  </form>
+</dialog>
+
+<script src="stats.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
